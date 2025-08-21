@@ -4,7 +4,9 @@ import 'package:paypal_sdk/core.dart';
 
 import 'model/event.dart';
 import 'model/verify_webhook_signature.dart';
-import 'model/webhook.dart';
+import 'model/webhook/webhook.dart';
+import 'model/webhook_ids/webhook_ids.dart';
+import 'model/webhook_list/webhook_list.dart';
 
 /// Webhooks API interface
 class WebhooksApi {
@@ -19,23 +21,44 @@ class WebhooksApi {
         ? {'anchor_id': anchorTypeEnumMap[anchorType]}
         : null;
 
-    var url = _payPalHttpClient.getUrl('/v1/notifications/webhooks',
-        queryParameters: queryParameters);
+    var url = _payPalHttpClient.getUrl(
+      '/v1/notifications/webhooks',
+      queryParameters: queryParameters,
+    );
 
     var response = await _payPalHttpClient.get(url);
-    return WebhooksList.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return WebhooksList.fromJson(
+      resBody,
+    );
   }
 
   /// Subscribes your webhook listener to events.
   ///
   /// Parameter webhook: The webhook you wish to create
   Future<Webhook> createWebhook(Webhook webhook) async {
-    var url = _payPalHttpClient.getUrl('/v1/notifications/webhooks');
+    final url = _payPalHttpClient.getUrl('/v1/notifications/webhooks');
 
-    var body = jsonEncode(webhook.toJson());
+    final body = jsonEncode(
+      webhook.toJson(),
+    );
 
-    var response = await _payPalHttpClient.post(url, body: body);
-    return Webhook.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.post(
+      url,
+      body: body,
+    );
+
+    final resBody = jsonDecode(
+      response.body,
+    );
+
+    return Webhook.fromJson(
+      resBody as Map<String, dynamic>,
+    );
   }
 
   /// Deletes a webhook, by ID.
@@ -64,20 +87,36 @@ class WebhooksApi {
 
     var body = jsonEncode(patchRequest);
 
-    var response = await _payPalHttpClient.patch(url, body: body);
+    final response = await _payPalHttpClient.patch(url, body: body);
 
-    return Webhook.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Webhook.fromJson(
+      resBody,
+    );
   }
 
   /// Show details for a webhook, by ID.
   ///
   /// Parameter webhookId: The ID of the webhook for which to show details.
   Future<Webhook> showWebhookDetails(String webhookId) async {
-    var url = _payPalHttpClient.getUrl('/v1/notifications/webhooks/$webhookId');
+    var url = _payPalHttpClient.getUrl(
+      '/v1/notifications/webhooks/$webhookId',
+    );
 
-    var response = await _payPalHttpClient.get(url);
+    var response = await _payPalHttpClient.get(
+      url,
+    );
 
-    return Webhook.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Webhook.fromJson(
+      resBody,
+    );
   }
 
   /// Lists event subscriptions for a webhook, by ID.
@@ -85,12 +124,19 @@ class WebhooksApi {
   /// Parameter webhookId: The ID of the webhook for which to list subscriptions.
   Future<EventTypeList> listEventSubscriptionsForWebhook(
       String webhookId) async {
-    var url = _payPalHttpClient
-        .getUrl('/v1/notifications/webhooks/$webhookId/event-types');
+    var url = _payPalHttpClient.getUrl(
+      '/v1/notifications/webhooks/$webhookId/event-types',
+    );
 
     var response = await _payPalHttpClient.get(url);
 
-    return EventTypeList.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return EventTypeList.fromJson(
+      resBody,
+    );
   }
 
   /// Verifies a webhook signature.
@@ -103,8 +149,18 @@ class WebhooksApi {
 
     var body = jsonEncode(request.toJson());
 
-    var response = await _payPalHttpClient.post(url, body: body);
-    return VerifyWebhookSignatureResponse.fromJson(jsonDecode(response.body));
+    var response = await _payPalHttpClient.post(
+      url,
+      body: body,
+    );
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return VerifyWebhookSignatureResponse.fromJson(
+      resBody,
+    );
   }
 
   /// Lists available events to which any webhook can subscribe. For a list of
@@ -114,7 +170,14 @@ class WebhooksApi {
         _payPalHttpClient.getUrl('/v1/notifications/webhooks-event-types');
 
     var response = await _payPalHttpClient.get(url);
-    return EventTypeList.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return EventTypeList.fromJson(
+      resBody,
+    );
   }
 
   /// Lists webhooks event notifications. Use query parameters to filter the response.
@@ -166,7 +229,14 @@ class WebhooksApi {
         queryParameters: queryParameters);
 
     var response = await _payPalHttpClient.get(url);
-    return EventList.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return EventList.fromJson(
+      resBody,
+    );
   }
 
   /// Shows details for a webhooks event notification, by ID.
@@ -179,7 +249,13 @@ class WebhooksApi {
 
     var response = await _payPalHttpClient.get(url);
 
-    return Event.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Event.fromJson(
+      resBody,
+    );
   }
 
   /// Resends a webhook event notification, by ID. Any pending notifications
@@ -193,11 +269,21 @@ class WebhooksApi {
     var url = _payPalHttpClient
         .getUrl('/v1/notifications/webhooks-events/$eventId/resend');
 
-    var body = jsonEncode(WebhookIds(webhookIds).toJson());
+    var body = jsonEncode(
+      WebhookIds(
+        webhookIds: webhookIds,
+      ).toJson(),
+    );
 
     var response = await _payPalHttpClient.post(url, body: body);
 
-    return Event.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Event.fromJson(
+      resBody,
+    );
   }
 
   /// Simulates a webhook event. In the request, specify a sample payload.
@@ -210,6 +296,12 @@ class WebhooksApi {
 
     var response = await _payPalHttpClient.post(url, body: body);
 
-    return Event.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Event.fromJson(
+      resBody,
+    );
   }
 }

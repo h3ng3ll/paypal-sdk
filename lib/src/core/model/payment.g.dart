@@ -16,21 +16,12 @@ PaymentInstruction _$PaymentInstructionFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$PaymentInstructionToJson(PaymentInstruction instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('disbursement_mode',
-      _$DisbursementModeEnumMap[instance.disbursementMode]);
-  writeNotNull('payee_pricing_tier_id', instance.payeePricingTierId);
-  writeNotNull('platform_fee', instance.platformFee);
-  return val;
-}
+Map<String, dynamic> _$PaymentInstructionToJson(PaymentInstruction instance) =>
+    <String, dynamic>{
+      'disbursement_mode': _$DisbursementModeEnumMap[instance.disbursementMode],
+      'payee_pricing_tier_id': instance.payeePricingTierId,
+      'platform_fee': instance.platformFee,
+    };
 
 const _$DisbursementModeEnumMap = {
   DisbursementMode.instant: 'INSTANCE',
@@ -45,21 +36,13 @@ ProcessorResponse _$ProcessorResponseFromJson(Map<String, dynamic> json) =>
       paymentAdviceCode: json['payment_advice_code'] as String?,
     );
 
-Map<String, dynamic> _$ProcessorResponseToJson(ProcessorResponse instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('avs_code', instance.avsCode);
-  writeNotNull('cvv_code', instance.cvvCode);
-  writeNotNull('response_code', instance.responseCode);
-  writeNotNull('payment_advice_code', instance.paymentAdviceCode);
-  return val;
-}
+Map<String, dynamic> _$ProcessorResponseToJson(ProcessorResponse instance) =>
+    <String, dynamic>{
+      'avs_code': instance.avsCode,
+      'cvv_code': instance.cvvCode,
+      'response_code': instance.responseCode,
+      'payment_advice_code': instance.paymentAdviceCode,
+    };
 
 RefundStatusDetails _$RefundStatusDetailsFromJson(Map<String, dynamic> json) =>
     RefundStatusDetails(

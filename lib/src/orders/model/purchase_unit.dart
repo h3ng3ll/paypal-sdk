@@ -25,6 +25,8 @@ class PurchaseUnitRequest {
   /// The merchant who receives payment for this transaction.
   final Payee? payee;
 
+  final ShippingDetail? shipping;
+
   /// Any additional payment instructions to be consider during payment processing.
   /// This processing instruction is applicable for Capturing an order or
   /// Authorizing an Order.
@@ -55,6 +57,9 @@ class PurchaseUnitRequest {
   /// The merchant descriptor in the profile is Janes Gift.
   /// The soft descriptor is 800-123-1234.
   /// Then, the statement descriptor on the card is PAYPAL Janes Gift 80.
+
+  final List<Item>? items;
+
   final String? softDescriptor;
 
   const PurchaseUnitRequest({
@@ -66,6 +71,8 @@ class PurchaseUnitRequest {
     this.customId,
     this.invoiceId,
     this.softDescriptor,
+    this.shipping,
+    this.items,
   });
 
   Map<String, dynamic> toJson() => _$PurchaseUnitRequestToJson(this);
@@ -97,7 +104,7 @@ class PurchaseUnit {
   /// insurance minus shipping_discount minus discount. The amount must be a
   /// positive number. For listed of supported currencies and decimal precision,
   /// see the PayPal REST APIs Currency Codes.
-  final AmountWithBreakdown amount;
+  final AmountWithBreakdown? amount;
 
   /// The merchant who receives payment for this transaction.
   final Payee? payee;
@@ -152,17 +159,17 @@ class PurchaseUnit {
 
   PurchaseUnit(
       {this.referenceId,
-      required this.amount,
-      this.payee,
-      this.paymentInstruction,
-      this.description,
-      this.customId,
-      this.invoiceId,
-      this.softDescriptor,
-      this.id,
-      this.items,
-      this.shipping,
-      this.payments});
+        required this.amount,
+        this.payee,
+        this.paymentInstruction,
+        this.description,
+        this.customId,
+        this.invoiceId,
+        this.softDescriptor,
+        this.id,
+        this.items,
+        this.shipping,
+        this.payments});
 
   Map<String, dynamic> toJson() => _$PurchaseUnitToJson(this);
 

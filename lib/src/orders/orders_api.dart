@@ -56,7 +56,12 @@ class OrdersApi {
 
     var response =
         await _payPalHttpClient.post(uri, headers: headers, body: body);
-    return Order.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+    return Order.fromJson(
+      resBody,
+    );
   }
 
   /// Updates an order with a CREATED or APPROVED status. You cannot update an
@@ -119,11 +124,18 @@ class OrdersApi {
     var url = _payPalHttpClient.getUrl('/v2/checkout/orders/$id');
 
     var patchRequest = List.generate(
-        patchRequests.length, (index) => patchRequests[index].toJson());
+      patchRequests.length,
+      (index) => patchRequests[index].toJson(),
+    );
 
-    var body = jsonEncode(patchRequest);
+    var body = jsonEncode(
+      patchRequest,
+    );
 
-    await _payPalHttpClient.patch(url, body: body);
+    await _payPalHttpClient.patch(
+      url,
+      body: body,
+    );
   }
 
   /// Shows details for an order, by ID.
@@ -137,11 +149,21 @@ class OrdersApi {
     List<String>? fields,
   }) async {
     var queryParameters = fields != null ? {'fields': fields} : null;
-    var uri = _payPalHttpClient.getUrl('/v2/checkout/orders/$id',
-        queryParameters: queryParameters);
+    var uri = _payPalHttpClient.getUrl(
+      '/v2/checkout/orders/$id',
+      queryParameters: queryParameters,
+    );
 
-    var response = await _payPalHttpClient.get(uri);
-    return Order.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.get(
+      uri,
+    );
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Order.fromJson(
+      resBody,
+    );
   }
 
   /// Authorizes payment for an order. To successfully authorize payment for an
@@ -204,7 +226,14 @@ class OrdersApi {
 
     var response =
         await _payPalHttpClient.post(uri, headers: headers, body: body);
-    return Order.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Order.fromJson(
+      resBody,
+    );
   }
 
   /// Captures payment for an order. To successfully capture payment for an order,
@@ -265,8 +294,17 @@ class OrdersApi {
     var body =
         paymentSource != null ? jsonEncode(paymentSource.toJson()) : null;
 
-    var response =
-        await _payPalHttpClient.post(uri, headers: headers, body: body);
-    return Order.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.post(
+      uri,
+      headers: headers,
+      body: body,
+    );
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+    return Order.fromJson(
+      resBody,
+    );
   }
 }

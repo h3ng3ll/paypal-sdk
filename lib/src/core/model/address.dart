@@ -1,47 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:paypal_sdk/src/core/model/address_details/address_details.dart';
 
 part 'address.g.dart';
-
-/// Address details.
-@JsonSerializable(fieldRename: FieldRename.snake)
-class AddressDetails {
-  /// The street number.
-  final String? streetNumber;
-
-  /// The street name. Just Drury in Drury Lane.
-  final String? streetName;
-
-  /// The street type. For example, avenue, boulevard, road, or expressway.
-  final String? streetType;
-
-  /// The delivery service. Post office box, bag number, or post office name.
-  final String? deliveryService;
-
-  /// A named locations that represents the premise. Usually a building name or
-  /// number or collection of buildings with a common name or number.
-  /// For example, Craven House.
-  final String? buildingName;
-
-  /// The first-order entity below a named building or location that represents
-  /// the sub-premise. Usually a single building within a collection of buildings
-  /// with a common name. Can be a flat, story, floor, room, or apartment.
-  final String? subBuilding;
-
-  const AddressDetails(this.streetNumber, this.streetName, this.streetType,
-      this.deliveryService, this.buildingName, this.subBuilding);
-
-  Map<String, dynamic> toJson() => _$AddressDetailsToJson(this);
-
-  factory AddressDetails.fromJson(Map<String, dynamic> json) =>
-      _$AddressDetailsFromJson(json);
-
-  @override
-  String toString() {
-    return 'AddressDetails{streetNumber: $streetNumber, streetName: $streetName, '
-        'streetType: $streetType, deliveryService: $deliveryService, '
-        'buildingName: $buildingName, subBuilding: $subBuilding}';
-  }
-}
 
 /// Address portable.
 @JsonSerializable(fieldRename: FieldRename.snake)

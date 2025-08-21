@@ -14,23 +14,13 @@ SellerProtection _$SellerProtectionFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$SellerProtectionToJson(SellerProtection instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$SellerProtectionStatusEnumMap[instance.status]);
-  writeNotNull(
-      'dispute_categories',
-      instance.disputeCategories
+Map<String, dynamic> _$SellerProtectionToJson(SellerProtection instance) =>
+    <String, dynamic>{
+      'status': _$SellerProtectionStatusEnumMap[instance.status],
+      'dispute_categories': instance.disputeCategories
           ?.map((e) => _$DisputeCategoryEnumMap[e]!)
-          .toList());
-  return val;
-}
+          .toList(),
+    };
 
 const _$SellerProtectionStatusEnumMap = {
   SellerProtectionStatus.eligible: 'ELIGIBLE',
@@ -72,22 +62,14 @@ SellerReceivableBreakdown _$SellerReceivableBreakdownFromJson(
     );
 
 Map<String, dynamic> _$SellerReceivableBreakdownToJson(
-    SellerReceivableBreakdown instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('gross_amount', instance.grossAmount);
-  writeNotNull('paypal_fee', instance.paypalFee);
-  writeNotNull('paypal_fee_in_receivable_currency',
-      instance.paypalFeeInReceivableCurrency);
-  writeNotNull('net_amount', instance.netAmount);
-  writeNotNull('receivable_amount', instance.receivableAmount);
-  writeNotNull('exchange_rate', instance.exchangeRate);
-  writeNotNull('platform_fees', instance.platformFees);
-  return val;
-}
+        SellerReceivableBreakdown instance) =>
+    <String, dynamic>{
+      'gross_amount': instance.grossAmount,
+      'paypal_fee': instance.paypalFee,
+      'paypal_fee_in_receivable_currency':
+          instance.paypalFeeInReceivableCurrency,
+      'net_amount': instance.netAmount,
+      'receivable_amount': instance.receivableAmount,
+      'exchange_rate': instance.exchangeRate,
+      'platform_fees': instance.platformFees,
+    };

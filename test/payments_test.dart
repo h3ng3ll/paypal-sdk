@@ -76,7 +76,7 @@ void main() {
 
   test('Test capture authorized payment', () async {
     var request = CaptureRequest(
-      amount: Money(currencyCode: 'USD', value: "10.99"),
+      amount: Money(currencyCode: 'USD', value: '10.99'),
       invoiceId: 'INVOICE-123',
       finalCapture: true,
       noteToPayer:
@@ -91,7 +91,7 @@ void main() {
   });
 
   test('Test reauthorize payment', () async {
-    var amount = Money(currencyCode: 'USD', value: "10.99");
+    var amount = Money(currencyCode: 'USD', value: '10.99');
 
     var details = await paymentsApi.reauthorizeAuthorizedPayment(
         '0VF52814937998046', amount);

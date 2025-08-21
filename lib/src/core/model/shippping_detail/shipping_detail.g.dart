@@ -6,8 +6,8 @@ part of 'shipping_detail.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ShippingDetail _$ShippingDetailFromJson(Map<String, dynamic> json) =>
-    ShippingDetail(
+_ShippingDetail _$ShippingDetailFromJson(Map<String, dynamic> json) =>
+    _ShippingDetail(
       json['name'] == null
           ? null
           : Name.fromJson(json['name'] as Map<String, dynamic>),
@@ -17,20 +17,12 @@ ShippingDetail _$ShippingDetailFromJson(Map<String, dynamic> json) =>
           : AddressPortable.fromJson(json['address'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$ShippingDetailToJson(ShippingDetail instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('name', instance.name);
-  writeNotNull('type', _$ShippingTypeEnumMap[instance.type]);
-  writeNotNull('address', instance.address);
-  return val;
-}
+Map<String, dynamic> _$ShippingDetailToJson(_ShippingDetail instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'type': _$ShippingTypeEnumMap[instance.type],
+      'address': instance.address,
+    };
 
 const _$ShippingTypeEnumMap = {
   ShippingType.shipping: 'SHIPPING',

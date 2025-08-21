@@ -15,20 +15,12 @@ RefundRequest _$RefundRequestFromJson(Map<String, dynamic> json) =>
       noteToPayer: json['note_to_payer'] as String?,
     );
 
-Map<String, dynamic> _$RefundRequestToJson(RefundRequest instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('amount', instance.amount);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('note_to_payer', instance.noteToPayer);
-  return val;
-}
+Map<String, dynamic> _$RefundRequestToJson(RefundRequest instance) =>
+    <String, dynamic>{
+      'amount': instance.amount,
+      'invoice_id': instance.invoiceId,
+      'note_to_payer': instance.noteToPayer,
+    };
 
 Refund _$RefundFromJson(Map<String, dynamic> json) => Refund(
       $enumDecodeNullable(_$RefundStatusEnumMap, json['status']),
@@ -53,27 +45,18 @@ Refund _$RefundFromJson(Map<String, dynamic> json) => Refund(
       json['update_time'] as String?,
     );
 
-Map<String, dynamic> _$RefundToJson(Refund instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$RefundStatusEnumMap[instance.status]);
-  writeNotNull('status_details', instance.statusDetails);
-  writeNotNull('id', instance.id);
-  writeNotNull('amount', instance.amount);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('note_to_payer', instance.noteToPayer);
-  writeNotNull('seller_payable_breakdown', instance.sellerPayableBreakdown);
-  writeNotNull('links', instance.links);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  return val;
-}
+Map<String, dynamic> _$RefundToJson(Refund instance) => <String, dynamic>{
+      'status': _$RefundStatusEnumMap[instance.status],
+      'status_details': instance.statusDetails,
+      'id': instance.id,
+      'amount': instance.amount,
+      'invoice_id': instance.invoiceId,
+      'note_to_payer': instance.noteToPayer,
+      'seller_payable_breakdown': instance.sellerPayableBreakdown,
+      'links': instance.links,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+    };
 
 const _$RefundStatusEnumMap = {
   RefundStatus.cancelled: 'CANCELLED',
@@ -115,24 +98,16 @@ SellerPayableBreakdown _$SellerPayableBreakdownFromJson(
     );
 
 Map<String, dynamic> _$SellerPayableBreakdownToJson(
-    SellerPayableBreakdown instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('gross_amount', instance.grossAmount);
-  writeNotNull('paypal_fee', instance.paypalFee);
-  writeNotNull('paypal_fee_in_receivable_currency',
-      instance.paypalFeeInReceivableCurrency);
-  writeNotNull('net_amount', instance.netAmount);
-  writeNotNull('net_amount_in_receivable_currency',
-      instance.netAmountInReceivableCurrency);
-  writeNotNull('platform_fees', instance.platformFees);
-  writeNotNull('net_amount_breakdown', instance.netAmountBreakdown);
-  writeNotNull('total_refunded_amount', instance.totalRefundedAmount);
-  return val;
-}
+        SellerPayableBreakdown instance) =>
+    <String, dynamic>{
+      'gross_amount': instance.grossAmount,
+      'paypal_fee': instance.paypalFee,
+      'paypal_fee_in_receivable_currency':
+          instance.paypalFeeInReceivableCurrency,
+      'net_amount': instance.netAmount,
+      'net_amount_in_receivable_currency':
+          instance.netAmountInReceivableCurrency,
+      'platform_fees': instance.platformFees,
+      'net_amount_breakdown': instance.netAmountBreakdown,
+      'total_refunded_amount': instance.totalRefundedAmount,
+    };

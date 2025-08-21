@@ -15,19 +15,11 @@ ApiErrorDetails _$ApiErrorDetailsFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String?,
     );
 
-Map<String, dynamic> _$ApiErrorDetailsToJson(ApiErrorDetails instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('field', instance.field);
-  writeNotNull('value', instance.value);
-  writeNotNull('location', instance.location);
-  val['issue'] = instance.issue;
-  writeNotNull('description', instance.description);
-  return val;
-}
+Map<String, dynamic> _$ApiErrorDetailsToJson(ApiErrorDetails instance) =>
+    <String, dynamic>{
+      'field': instance.field,
+      'value': instance.value,
+      'location': instance.location,
+      'issue': instance.issue,
+      'description': instance.description,
+    };

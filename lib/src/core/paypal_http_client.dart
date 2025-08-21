@@ -192,7 +192,9 @@ class PayPalHttpClient extends http.BaseClient {
         response.statusCode <= HttpStatus.noContent) {
       return response;
     } else if (response.body.isNotEmpty) {
-      var apiError = ApiError.fromJson(jsonDecode(response.body));
+      var apiError = ApiError.fromJson(
+        jsonDecode(response.body) as Map<String, dynamic>,
+      );
 
       if (!retrying &&
           (apiError.message == 'INVALID_TOKEN' ||
@@ -234,7 +236,8 @@ class PayPalHttpClient extends http.BaseClient {
       log.info('Body: $body');
     }
 
-    var response = await super.post(uri, headers: headers, body: body);
+    http.Response response =
+        await super.post(uri, headers: headers, body: body);
 
     if (_loggingEnabled) {
       log.info('Response: ${response.statusCode}');
@@ -242,20 +245,21 @@ class PayPalHttpClient extends http.BaseClient {
       log.info('Body: ${response.body}');
     }
 
+    final resBody = jsonDecode(response.body) as Map<String, dynamic>;
     if (response.statusCode == HttpStatus.ok) {
-      accessToken = AccessToken.fromJson(jsonDecode(response.body));
+      accessToken = AccessToken.fromJson(resBody);
       accessToken!.expiryDateTime =
           DateTime.now().add(Duration(seconds: accessToken!.expiresIn));
 
       accessTokenUpdatedStream.add(accessToken!);
 
       if (_accessTokenUpdatedCallback != null) {
-        await _accessTokenUpdatedCallback!(accessToken!);
+        await _accessTokenUpdatedCallback(accessToken!);
       }
 
       return accessToken!;
     } else if (response.body.isNotEmpty) {
-      var apiError = AuthorizationError.fromJson(jsonDecode(response.body));
+      var apiError = AuthorizationError.fromJson(resBody);
 
       if (apiError.error.isNotEmpty) {
         throw ApiException(

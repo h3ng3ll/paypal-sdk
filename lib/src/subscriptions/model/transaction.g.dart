@@ -20,23 +20,15 @@ Transaction _$TransactionFromJson(Map<String, dynamic> json) => Transaction(
       time: json['time'] as String?,
     );
 
-Map<String, dynamic> _$TransactionToJson(Transaction instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$CaptureStatusEnumMap[instance.status]);
-  writeNotNull('id', instance.id);
-  writeNotNull('amount_with_breakdown', instance.amountWithBreakdown);
-  writeNotNull('payer_name', instance.payerName);
-  writeNotNull('payer_email', instance.payerEmail);
-  writeNotNull('time', instance.time);
-  return val;
-}
+Map<String, dynamic> _$TransactionToJson(Transaction instance) =>
+    <String, dynamic>{
+      'status': _$CaptureStatusEnumMap[instance.status],
+      'id': instance.id,
+      'amount_with_breakdown': instance.amountWithBreakdown,
+      'payer_name': instance.payerName,
+      'payer_email': instance.payerEmail,
+      'time': instance.time,
+    };
 
 const _$CaptureStatusEnumMap = {
   CaptureStatus.completed: 'COMPLETED',
@@ -51,29 +43,20 @@ TransactionsList _$TransactionsListFromJson(Map<String, dynamic> json) =>
       (json['transactions'] as List<dynamic>)
           .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
           .toList(),
-      json['total_items'] as int?,
-      json['total_pages'] as int?,
+      (json['total_items'] as num?)?.toInt(),
+      (json['total_pages'] as num?)?.toInt(),
       (json['links'] as List<dynamic>?)
           ?.map((e) => LinkDescription.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
-Map<String, dynamic> _$TransactionsListToJson(TransactionsList instance) {
-  final val = <String, dynamic>{
-    'transactions': instance.transactions,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('total_items', instance.totalItems);
-  writeNotNull('total_pages', instance.totalPages);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$TransactionsListToJson(TransactionsList instance) =>
+    <String, dynamic>{
+      'transactions': instance.transactions,
+      'total_items': instance.totalItems,
+      'total_pages': instance.totalPages,
+      'links': instance.links,
+    };
 
 AmountWithBreakdown _$AmountWithBreakdownFromJson(Map<String, dynamic> json) =>
     AmountWithBreakdown(
@@ -95,21 +78,13 @@ AmountWithBreakdown _$AmountWithBreakdownFromJson(Map<String, dynamic> json) =>
           : Money.fromJson(json['net_amount'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$AmountWithBreakdownToJson(AmountWithBreakdown instance) {
-  final val = <String, dynamic>{
-    'gross_amount': instance.grossAmount,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('total_item_amount', instance.totalItemAmount);
-  writeNotNull('fee_amount', instance.feeAmount);
-  writeNotNull('shipping_amount', instance.shippingAmount);
-  writeNotNull('tax_amount', instance.taxAmount);
-  writeNotNull('net_amount', instance.netAmount);
-  return val;
-}
+Map<String, dynamic> _$AmountWithBreakdownToJson(
+        AmountWithBreakdown instance) =>
+    <String, dynamic>{
+      'gross_amount': instance.grossAmount,
+      'total_item_amount': instance.totalItemAmount,
+      'fee_amount': instance.feeAmount,
+      'shipping_amount': instance.shippingAmount,
+      'tax_amount': instance.taxAmount,
+      'net_amount': instance.netAmount,
+    };

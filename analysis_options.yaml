@@ -15,14 +15,26 @@ include: package:lints/recommended.yaml
 
 # Uncomment the following section to specify additional rules.
 
-# linter:
-#   rules:
-#     - camel_case_types
+analyzer:
+  enable-experiment:
+    - null-aware-elements
 
-# analyzer:
-#   exclude:
-#     - path/to/excluded/files/**
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "build/**"
+    - ".dart_tool/**"
 
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    require_trailing_commas: false
+#    - inline-class
 # For more information about the core and recommended set of lints, see
 # https://dart.dev/go/core-lints
 

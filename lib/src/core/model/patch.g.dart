@@ -13,22 +13,12 @@ Patch _$PatchFromJson(Map<String, dynamic> json) => Patch(
       from: json['from'] as String?,
     );
 
-Map<String, dynamic> _$PatchToJson(Patch instance) {
-  final val = <String, dynamic>{
-    'op': _$PatchOperationEnumMap[instance.op]!,
-    'path': instance.path,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('value', instance.value);
-  writeNotNull('from', instance.from);
-  return val;
-}
+Map<String, dynamic> _$PatchToJson(Patch instance) => <String, dynamic>{
+      'op': _$PatchOperationEnumMap[instance.op]!,
+      'path': instance.path,
+      'value': instance.value,
+      'from': instance.from,
+    };
 
 const _$PatchOperationEnumMap = {
   PatchOperation.add: 'add',

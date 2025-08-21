@@ -1,6 +1,8 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:paypal_sdk/core.dart';
 
+import '../../core/model/exchange_rate/exchange_rate.dart';
+
 part 'seller.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)

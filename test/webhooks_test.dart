@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart';
 import 'package:paypal_sdk/core.dart';
 import 'package:paypal_sdk/src/webhooks/model/event.dart';
-import 'package:paypal_sdk/src/webhooks/model/webhook.dart';
+import 'package:paypal_sdk/src/webhooks/model/webhook/webhook.dart';
 import 'package:paypal_sdk/src/webhooks/webhooks_api.dart';
 import 'package:test/test.dart';
 
@@ -34,24 +34,31 @@ void main() {
     mockHttpClient.addHandler('/v1/notifications/webhooks/1HG80537L4140544T',
         'DELETE', (request) async => Response('', HttpStatus.noContent));
 
-    mockHttpClient
-        .addHandler('/v1/notifications/webhooks/5B760822JX046254S', 'PATCH',
-            (request) async {
-      var patches = jsonDecode(request.body);
-      var patch = Patch.fromJson(patches.first);
-      url = patch.value;
+    mockHttpClient.addHandler(
+      '/v1/notifications/webhooks/5B760822JX046254S',
+      'PATCH',
+      (request) async {
+        var patches = jsonDecode(request.body);
+        var patch = Patch.fromJson(
+          patches.first as Map<String, dynamic>,
+        );
+        url = patch.value as String;
 
-      var json = await getJson('webhooks/show_webhook_details.json');
-      var webhook = Webhook.fromJson(jsonDecode(json));
+        var json = await getJson('webhooks/show_webhook_details.json');
+        var webhook = Webhook.fromJson(
+          jsonDecode(json) as Map<String, dynamic>,
+        );
 
-      return Response(
+        return Response(
           jsonEncode(Webhook(
-                  id: '5B760822JX046254S',
-                  url: url,
-                  eventTypes: webhook.eventTypes)
-              .toJson()),
-          HttpStatus.ok);
-    });
+            id: '5B760822JX046254S',
+            url: url,
+            eventTypes: webhook.eventTypes,
+          ).toJson()),
+          HttpStatus.ok,
+        );
+      },
+    );
 
     mockHttpClient.addHandler(
         '/v1/notifications/webhooks/7BS56736HU608525B', 'GET', (request) async {
@@ -110,22 +117,38 @@ void main() {
         PayPalHttpClient(paypalEnvironment, client: mockHttpClient));
   });
 
-  test('Test list webhooks', () async {
-    var webhooksList = await webhooksApi.listWebhooks();
-    expect(webhooksList.webhooks.isNotEmpty, true);
-  });
+  test(
+    'Test list webhooks',
+    () async {
+      var webhooksList = await webhooksApi.listWebhooks();
+      expect(
+        webhooksList.webhooks.isNotEmpty,
+        true,
+      );
+    },
+  );
 
-  test('Test create webhook', () async {
-    var webhook =
-        Webhook(url: 'https://api.test.com/paypal_callback', eventTypes: [
-      EventType(name: 'BILLING.SUBSCRIPTION.CREATED'),
-      EventType(name: 'BILLING.SUBSCRIPTION.CANCELLED'),
-    ]);
+  test(
+    'Test create webhook',
+    () async {
+      var webhook = Webhook(
+        url: 'https://api.test.com/paypal_callback',
+        eventTypes: [
+          EventType(name: 'BILLING.SUBSCRIPTION.CREATED'),
+          EventType(name: 'BILLING.SUBSCRIPTION.CANCELLED'),
+        ],
+      );
 
-    webhook = await webhooksApi.createWebhook(webhook);
+      webhook = await webhooksApi.createWebhook(
+        webhook,
+      );
 
-    expect(webhook.eventTypes.length, 2);
-  });
+      expect(
+        webhook.eventTypes.length,
+        2,
+      );
+    },
+  );
 
   test('Test delete webhook', () async {
     await webhooksApi.deleteWebhook('1HG80537L4140544T');
@@ -163,8 +186,8 @@ void main() {
   });
 
   test('Test list event types for webhook', () async {
-    var eventTypesList = await webhooksApi
-        .listEventSubscriptionsForWebhook('7BS56736HU608525B');
+    var eventTypesList =
+        await webhooksApi.listEventSubscriptionsForWebhook('7BS56736HU608525B');
     expect(eventTypesList.eventTypes.isNotEmpty, true);
   });
 

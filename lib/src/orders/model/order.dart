@@ -129,14 +129,14 @@ class Order {
 
   const Order(
       {this.id,
-      this.paymentSource,
-      this.intent,
-      this.payer,
-      this.purchaseUnits,
-      this.status,
-      this.createTime,
-      this.updateTime,
-      this.links});
+        this.paymentSource,
+        this.intent,
+        this.payer,
+        this.purchaseUnits,
+        this.status,
+        this.createTime,
+        this.updateTime,
+        this.links});
 
   Map<String, dynamic> toJson() => _$OrderToJson(this);
 
@@ -172,9 +172,9 @@ class OrderRequest {
 
   const OrderRequest(
       {required this.intent,
-      this.payer,
-      required this.purchaseUnits,
-      this.applicationContext});
+        this.payer,
+        required this.purchaseUnits,
+        this.applicationContext});
 
   Map<String, dynamic> toJson() => _$OrderRequestToJson(this);
 

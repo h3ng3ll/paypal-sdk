@@ -27,27 +27,45 @@ void main() {
     });
 
     mockHttpClient.addHandler(
-        '/v1/catalogs/products/PROD-3XF87627UU805523Y', 'GET', (request) async {
-      var json = await getJson('catalog_products/create_product.json');
-      var product = Product.fromJson(jsonDecode(json));
-      return Response(
+      '/v1/catalogs/products/PROD-3XF87627UU805523Y',
+      'GET',
+      (request) async {
+        var json = await getJson(
+          'catalog_products/create_product.json',
+        );
+        final resBody = jsonDecode(
+          json,
+        ) as Map<String, dynamic>;
+
+        var product = Product.fromJson(
+          resBody,
+        );
+        return Response(
           jsonEncode(Product(
                   description: productDescription,
                   id: 'PROD-3XF87627UU805523Y',
                   name: product.name,
                   createTime: product.createTime)
               .toJson()),
-          HttpStatus.ok);
-    });
+          HttpStatus.ok,
+        );
+      },
+    );
 
-    mockHttpClient
-        .addHandler('/v1/catalogs/products/PROD-3XF87627UU805523Y', 'PATCH',
-            (request) async {
-      var patches = jsonDecode(request.body);
-      var patch = Patch.fromJson(patches.first);
-      productDescription = patch.value;
-      return Response('', HttpStatus.noContent);
-    });
+    mockHttpClient.addHandler(
+      '/v1/catalogs/products/PROD-3XF87627UU805523Y',
+      'PATCH',
+      (request) async {
+        List<dynamic> patches = jsonDecode(
+          request.body,
+        ) as List<dynamic>;
+        Patch patch = Patch.fromJson(
+          patches.first as Map<String, dynamic>,
+        );
+        productDescription = patch.value as String;
+        return Response('', HttpStatus.noContent);
+      },
+    );
 
     var paypalEnvironment = PayPalEnvironment.sandbox(
         clientId: 'clientId', clientSecret: 'clientSecret');

@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:paypal_sdk/core.dart';
 
+import '../../core/model/exchange_rate/exchange_rate.dart';
 import 'seller.dart';
 
 part 'capture.g.dart';
@@ -35,13 +36,14 @@ class CaptureRequest {
   /// The payment descriptor on the payer's account statement.
   final String? softDescriptor;
 
-  const CaptureRequest(
-      {this.invoiceId,
-      this.noteToPayer,
-      this.amount,
-      this.finalCapture,
-      this.paymentInstruction,
-      this.softDescriptor});
+  const CaptureRequest({
+    this.invoiceId,
+    this.noteToPayer,
+    this.amount,
+    this.finalCapture,
+    this.paymentInstruction,
+    this.softDescriptor,
+  });
 
   Map<String, dynamic> toJson() => _$CaptureRequestToJson(this);
 

@@ -15,22 +15,13 @@ PaymentMethod _$PaymentMethodFromJson(Map<String, dynamic> json) =>
           _$StandardEntryClassCodeEnumMap, json['standard_entry_class_code']),
     );
 
-Map<String, dynamic> _$PaymentMethodToJson(PaymentMethod instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('payer_selected', instance.payerSelected);
-  writeNotNull(
-      'payee_preferred', _$PayeePreferredEnumMap[instance.payeePreferred]);
-  writeNotNull('standard_entry_class_code',
-      _$StandardEntryClassCodeEnumMap[instance.standardEntryClassCode]);
-  return val;
-}
+Map<String, dynamic> _$PaymentMethodToJson(PaymentMethod instance) =>
+    <String, dynamic>{
+      'payer_selected': instance.payerSelected,
+      'payee_preferred': _$PayeePreferredEnumMap[instance.payeePreferred],
+      'standard_entry_class_code':
+          _$StandardEntryClassCodeEnumMap[instance.standardEntryClassCode],
+    };
 
 const _$PayeePreferredEnumMap = {
   PayeePreferred.unrestricted: 'unrestricted',
@@ -56,23 +47,15 @@ StoredPaymentSource _$StoredPaymentSourceFromJson(Map<String, dynamic> json) =>
               json['network_transaction_reference'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$StoredPaymentSourceToJson(StoredPaymentSource instance) {
-  final val = <String, dynamic>{
-    'payment_initiator': _$PaymentInitiatorEnumMap[instance.paymentInitiator]!,
-    'payment_type': _$PaymentTypeEnumMap[instance.paymentType]!,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('usage', _$UsageEnumMap[instance.usage]);
-  writeNotNull(
-      'network_transaction_reference', instance.networkTransactionReference);
-  return val;
-}
+Map<String, dynamic> _$StoredPaymentSourceToJson(
+        StoredPaymentSource instance) =>
+    <String, dynamic>{
+      'payment_initiator':
+          _$PaymentInitiatorEnumMap[instance.paymentInitiator]!,
+      'payment_type': _$PaymentTypeEnumMap[instance.paymentType]!,
+      'usage': _$UsageEnumMap[instance.usage],
+      'network_transaction_reference': instance.networkTransactionReference,
+    };
 
 const _$PaymentInitiatorEnumMap = {
   PaymentInitiator.customer: 'CUSTOMER',
@@ -100,21 +83,12 @@ NetworkTransactionReference _$NetworkTransactionReferenceFromJson(
     );
 
 Map<String, dynamic> _$NetworkTransactionReferenceToJson(
-    NetworkTransactionReference instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('date', instance.date);
-  val['network'] = _$NetworkEnumMap[instance.network]!;
-  return val;
-}
+        NetworkTransactionReference instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'date': instance.date,
+      'network': _$NetworkEnumMap[instance.network]!,
+    };
 
 const _$NetworkEnumMap = {
   Network.visa: 'VISA',
@@ -137,12 +111,18 @@ const _$NetworkEnumMap = {
 
 PaymentSource _$PaymentSourceFromJson(Map<String, dynamic> json) =>
     PaymentSource(
-      Card.fromJson(json['card'] as Map<String, dynamic>),
+      card: json['card'] == null
+          ? null
+          : Card.fromJson(json['card'] as Map<String, dynamic>),
+      paypal: json['paypal'] == null
+          ? null
+          : PaypalSource.fromJson(json['paypal'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$PaymentSourceToJson(PaymentSource instance) =>
     <String, dynamic>{
       'card': instance.card,
+      'paypal': instance.paypal,
     };
 
 PaymentSourceToken _$PaymentSourceTokenFromJson(Map<String, dynamic> json) =>
@@ -175,21 +155,12 @@ Card _$CardFromJson(Map<String, dynamic> json) => Card(
       brand: $enumDecodeNullable(_$NetworkEnumMap, json['brand']),
     );
 
-Map<String, dynamic> _$CardToJson(Card instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('name', instance.name);
-  writeNotNull('billing_address', instance.billingAddress);
-  writeNotNull('last_digits', instance.lastDigits);
-  writeNotNull('brand', _$NetworkEnumMap[instance.brand]);
-  return val;
-}
+Map<String, dynamic> _$CardToJson(Card instance) => <String, dynamic>{
+      'name': instance.name,
+      'billing_address': instance.billingAddress,
+      'last_digits': instance.lastDigits,
+      'brand': _$NetworkEnumMap[instance.brand],
+    };
 
 PaymentCollection _$PaymentCollectionFromJson(Map<String, dynamic> json) =>
     PaymentCollection(
@@ -205,20 +176,12 @@ PaymentCollection _$PaymentCollectionFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$PaymentCollectionToJson(PaymentCollection instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('authorizations', instance.authorizations);
-  writeNotNull('captures', instance.captures);
-  writeNotNull('refunds', instance.refunds);
-  return val;
-}
+Map<String, dynamic> _$PaymentCollectionToJson(PaymentCollection instance) =>
+    <String, dynamic>{
+      'authorizations': instance.authorizations,
+      'captures': instance.captures,
+      'refunds': instance.refunds,
+    };
 
 AuthorizationWithAdditionalData _$AuthorizationWithAdditionalDataFromJson(
         Map<String, dynamic> json) =>
@@ -264,33 +227,22 @@ Capture _$CaptureFromJson(Map<String, dynamic> json) => Capture(
           .toList(),
     );
 
-Map<String, dynamic> _$CaptureToJson(Capture instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', instance.status);
-  writeNotNull(
-      'status_details', _$CaptureStatusReasonEnumMap[instance.statusDetails]);
-  writeNotNull('id', instance.id);
-  writeNotNull('amount', instance.amount);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('seller_protection', instance.sellerProtection);
-  writeNotNull('final_capture', instance.finalCapture);
-  writeNotNull(
-      'seller_receivable_breakdown', instance.sellerReceivableBreakdown);
-  writeNotNull('disbursement_mode', instance.disbursementMode);
-  writeNotNull('processor_response', instance.processorResponse);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$CaptureToJson(Capture instance) => <String, dynamic>{
+      'status': instance.status,
+      'status_details': _$CaptureStatusReasonEnumMap[instance.statusDetails],
+      'id': instance.id,
+      'amount': instance.amount,
+      'invoice_id': instance.invoiceId,
+      'custom_id': instance.customId,
+      'seller_protection': instance.sellerProtection,
+      'final_capture': instance.finalCapture,
+      'seller_receivable_breakdown': instance.sellerReceivableBreakdown,
+      'disbursement_mode': instance.disbursementMode,
+      'processor_response': instance.processorResponse,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'links': instance.links,
+    };
 
 const _$CaptureStatusReasonEnumMap = {
   CaptureStatusReason.buyerComplaint: 'BUYER_COMPLAINT',
@@ -328,27 +280,18 @@ Refund _$RefundFromJson(Map<String, dynamic> json) => Refund(
           .toList(),
     );
 
-Map<String, dynamic> _$RefundToJson(Refund instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', instance.status);
-  writeNotNull('status_details', instance.statusDetails);
-  writeNotNull('id', instance.id);
-  writeNotNull('amount', instance.amount);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('note_to_payer', instance.noteToPayer);
-  writeNotNull('seller_payable_breakdown', instance.sellerPayableBreakdown);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$RefundToJson(Refund instance) => <String, dynamic>{
+      'status': instance.status,
+      'status_details': instance.statusDetails,
+      'id': instance.id,
+      'amount': instance.amount,
+      'invoice_id': instance.invoiceId,
+      'note_to_payer': instance.noteToPayer,
+      'seller_payable_breakdown': instance.sellerPayableBreakdown,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'links': instance.links,
+    };
 
 RefundStatus _$RefundStatusFromJson(Map<String, dynamic> json) => RefundStatus(
       status: $enumDecodeNullable(_$RefundStatusValueEnumMap, json['status']),
@@ -358,19 +301,11 @@ RefundStatus _$RefundStatusFromJson(Map<String, dynamic> json) => RefundStatus(
               json['status_details'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$RefundStatusToJson(RefundStatus instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$RefundStatusValueEnumMap[instance.status]);
-  writeNotNull('status_details', instance.statusDetails);
-  return val;
-}
+Map<String, dynamic> _$RefundStatusToJson(RefundStatus instance) =>
+    <String, dynamic>{
+      'status': _$RefundStatusValueEnumMap[instance.status],
+      'status_details': instance.statusDetails,
+    };
 
 const _$RefundStatusValueEnumMap = {
   RefundStatusValue.cancelled: 'CANCELLED',
@@ -387,23 +322,13 @@ SellerProtection _$SellerProtectionFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-Map<String, dynamic> _$SellerProtectionToJson(SellerProtection instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$SellerProtectionStatusEnumMap[instance.status]);
-  writeNotNull(
-      'dispute_categories',
-      instance.disputeCategories
+Map<String, dynamic> _$SellerProtectionToJson(SellerProtection instance) =>
+    <String, dynamic>{
+      'status': _$SellerProtectionStatusEnumMap[instance.status],
+      'dispute_categories': instance.disputeCategories
           ?.map((e) => _$DisputeCategoryValueEnumMap[e]!)
-          .toList());
-  return val;
-}
+          .toList(),
+    };
 
 const _$SellerProtectionStatusEnumMap = {
   SellerProtectionStatus.eligible: 'ELIGIBLE',
@@ -455,23 +380,14 @@ SellerReceivableBreakdown _$SellerReceivableBreakdownFromJson(
     );
 
 Map<String, dynamic> _$SellerReceivableBreakdownToJson(
-    SellerReceivableBreakdown instance) {
-  final val = <String, dynamic>{
-    'gross_amount': instance.grossAmount,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('paypal_fee', instance.paypalFee);
-  writeNotNull('paypal_fee_in_receivable_currency',
-      instance.paypalFeeInReceivableCurrency);
-  writeNotNull('net_amount', instance.netAmount);
-  writeNotNull('receivable_amount', instance.receivableAmount);
-  writeNotNull('exchange_rate', instance.exchangeRate);
-  writeNotNull('platform_fees', instance.platformFees);
-  return val;
-}
+        SellerReceivableBreakdown instance) =>
+    <String, dynamic>{
+      'gross_amount': instance.grossAmount,
+      'paypal_fee': instance.paypalFee,
+      'paypal_fee_in_receivable_currency':
+          instance.paypalFeeInReceivableCurrency,
+      'net_amount': instance.netAmount,
+      'receivable_amount': instance.receivableAmount,
+      'exchange_rate': instance.exchangeRate,
+      'platform_fees': instance.platformFees,
+    };

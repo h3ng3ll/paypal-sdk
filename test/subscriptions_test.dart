@@ -37,48 +37,77 @@ void main() {
     });
 
     mockHttpClient.addHandler(
-        '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY', 'GET', (request) async {
-      var json = await getJson('subscriptions/show_plan_details.json');
+      '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY',
+      'GET',
+      (request) async {
+        var json = await getJson('subscriptions/show_plan_details.json');
 
-      json = json.replaceAll('Test description', planDescription);
-      json = json.replaceAll('INACTIVE', _planStatusEnumMap[planStatus]!);
-      json = json.replaceAll('5.0', pricingScheme.fixedPrice!.value);
+        json = json.replaceAll('Test description', planDescription);
+        json = json.replaceAll('INACTIVE', _planStatusEnumMap[planStatus]!);
+        json = json.replaceAll('5.0', pricingScheme.fixedPrice!.value);
 
-      return Response(
-          jsonEncode(Plan.fromJson(jsonDecode(json))), HttpStatus.ok);
-    });
+        return Response(
+          jsonEncode(
+            Plan.fromJson(
+              jsonDecode(json) as Map<String, dynamic>,
+            ),
+          ),
+          HttpStatus.ok,
+        );
+      },
+    );
 
     mockHttpClient
         .addHandler('/v1/billing/plans/P-6KG67732XY2608640MFGL3RY', 'PATCH',
             (request) async {
-      var patches = jsonDecode(request.body);
-      var patch = Patch.fromJson(patches.first);
-      planDescription = patch.value;
-      return Response('', HttpStatus.noContent);
+      var patches = jsonDecode(request.body) as List<dynamic>;
+      var patch = Patch.fromJson(
+        patches.first as Map<String, dynamic>,
+      );
+      planDescription = patch.value as String;
+      return Response(
+        '',
+        HttpStatus.noContent,
+      );
     });
 
     mockHttpClient.addHandler(
-        '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/activate', 'POST',
-        (request) async {
-      planStatus = PlanStatus.active;
-      return Response('', HttpStatus.noContent);
-    });
+      '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/activate',
+      'POST',
+      (request) async {
+        planStatus = PlanStatus.active;
+        return Response(
+          '',
+          HttpStatus.noContent,
+        );
+      },
+    );
 
     mockHttpClient.addHandler(
-        '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/deactivate', 'POST',
-        (request) async {
-      planStatus = PlanStatus.inactive;
-      return Response('', HttpStatus.noContent);
-    });
+      '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/deactivate',
+      'POST',
+      (request) async {
+        planStatus = PlanStatus.inactive;
+        return Response('', HttpStatus.noContent);
+      },
+    );
 
     mockHttpClient.addHandler(
-        '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/update-pricing-schemes',
-        'POST', (request) async {
-      var updateRequest =
-          PricingSchemesUpdateRequest.fromJson(jsonDecode(request.body));
-      pricingScheme = updateRequest.pricingSchemes.first.pricingScheme;
-      return Response('', HttpStatus.noContent);
-    });
+      '/v1/billing/plans/P-6KG67732XY2608640MFGL3RY/update-pricing-schemes',
+      'POST',
+      (request) async {
+        var updateRequest = PricingSchemesUpdateRequest.fromJson(
+          jsonDecode(
+            request.body,
+          ) as Map<String, dynamic>,
+        );
+        pricingScheme = updateRequest.pricingSchemes.first.pricingScheme;
+        return Response(
+          '',
+          HttpStatus.noContent,
+        );
+      },
+    );
 
     mockHttpClient.addHandler('/v1/billing/subscriptions', 'POST',
         (request) async {
@@ -90,15 +119,22 @@ void main() {
         (request) async {
       var json = await getJson('subscriptions/show_subscription_details.json');
       json = json.replaceAll('subscription_custom_id', subscriptionCustomId);
-      return Response(jsonEncode(Subscription.fromJson(jsonDecode(json))),
+      return Response(
+          jsonEncode(
+            Subscription.fromJson(jsonDecode(
+              json,
+            ) as Map<String, dynamic>),
+          ),
           HttpStatus.created);
     });
 
     mockHttpClient.addHandler(
         '/v1/billing/subscriptions/I-1WSNAWATBCXP', 'PATCH', (request) async {
       var patches = jsonDecode(request.body);
-      var patch = Patch.fromJson(patches.first);
-      subscriptionCustomId = patch.value;
+      var patch = Patch.fromJson(
+        patches.first as Map<String, dynamic>,
+      );
+      subscriptionCustomId = patch.value as String;
       return Response('', HttpStatus.noContent);
     });
 
@@ -346,10 +382,8 @@ void main() {
   });
 
   test('Test list transactions', () async {
-    dynamic response = await subscriptionsApi.listTransactions(
-        'I-1WSNAWATBCXP',
-        '2021-09-01T07:50:20.940Z',
-        '2021-09-29T07:50:20.940Z');
+    dynamic response = await subscriptionsApi.listTransactions('I-1WSNAWATBCXP',
+        '2021-09-01T07:50:20.940Z', '2021-09-29T07:50:20.940Z');
 
     expect(response is TransactionsList, true);
     expect(response.transactions.isNotEmpty, true);

@@ -25,20 +25,12 @@ LastPaymentDetails _$LastPaymentDetailsFromJson(Map<String, dynamic> json) =>
       time: json['time'] as String?,
     );
 
-Map<String, dynamic> _$LastPaymentDetailsToJson(LastPaymentDetails instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', instance.status);
-  writeNotNull('amount', instance.amount);
-  writeNotNull('time', instance.time);
-  return val;
-}
+Map<String, dynamic> _$LastPaymentDetailsToJson(LastPaymentDetails instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'amount': instance.amount,
+      'time': instance.time,
+    };
 
 FailedPaymentDetails _$FailedPaymentDetailsFromJson(
         Map<String, dynamic> json) =>
@@ -51,23 +43,13 @@ FailedPaymentDetails _$FailedPaymentDetailsFromJson(
     );
 
 Map<String, dynamic> _$FailedPaymentDetailsToJson(
-    FailedPaymentDetails instance) {
-  final val = <String, dynamic>{
-    'amount': instance.amount,
-    'time': instance.time,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull(
-      'reason_code', _$FailedPaymentReasonEnumMap[instance.reasonCode]);
-  writeNotNull('next_payment_retry_time', instance.nextPaymentRetryTime);
-  return val;
-}
+        FailedPaymentDetails instance) =>
+    <String, dynamic>{
+      'amount': instance.amount,
+      'time': instance.time,
+      'reason_code': _$FailedPaymentReasonEnumMap[instance.reasonCode],
+      'next_payment_retry_time': instance.nextPaymentRetryTime,
+    };
 
 const _$FailedPaymentReasonEnumMap = {
   FailedPaymentReason.paymentDenied: 'paymentDenied',
@@ -90,22 +72,13 @@ PaymentMethod _$PaymentMethodFromJson(Map<String, dynamic> json) =>
           _$StandardEntryClassCodeEnumMap, json['standard_entry_class_code']),
     );
 
-Map<String, dynamic> _$PaymentMethodToJson(PaymentMethod instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('payer_selected', instance.payerSelected);
-  writeNotNull(
-      'payee_preferred', _$PayeePreferredEnumMap[instance.payeePreferred]);
-  writeNotNull('standard_entry_class_code',
-      _$StandardEntryClassCodeEnumMap[instance.standardEntryClassCode]);
-  return val;
-}
+Map<String, dynamic> _$PaymentMethodToJson(PaymentMethod instance) =>
+    <String, dynamic>{
+      'payer_selected': instance.payerSelected,
+      'payee_preferred': _$PayeePreferredEnumMap[instance.payeePreferred],
+      'standard_entry_class_code':
+          _$StandardEntryClassCodeEnumMap[instance.standardEntryClassCode],
+    };
 
 const _$PayeePreferredEnumMap = {
   PayeePreferred.unrestricted: 'UNRESTRICTED',
@@ -127,25 +100,18 @@ PaymentPreferences _$PaymentPreferencesFromJson(Map<String, dynamic> json) =>
           : Money.fromJson(json['setup_fee'] as Map<String, dynamic>),
       setupFeeFailureAction: $enumDecodeNullable(
           _$SetupFeeFailureActionEnumMap, json['setup_fee_failure_action']),
-      paymentFailureThreshold: json['payment_failure_threshold'] as int?,
+      paymentFailureThreshold:
+          (json['payment_failure_threshold'] as num?)?.toInt(),
     );
 
-Map<String, dynamic> _$PaymentPreferencesToJson(PaymentPreferences instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('auto_bill_outstanding', instance.autoBillOutstanding);
-  writeNotNull('setup_fee', instance.setupFee);
-  writeNotNull('setup_fee_failure_action',
-      _$SetupFeeFailureActionEnumMap[instance.setupFeeFailureAction]);
-  writeNotNull('payment_failure_threshold', instance.paymentFailureThreshold);
-  return val;
-}
+Map<String, dynamic> _$PaymentPreferencesToJson(PaymentPreferences instance) =>
+    <String, dynamic>{
+      'auto_bill_outstanding': instance.autoBillOutstanding,
+      'setup_fee': instance.setupFee,
+      'setup_fee_failure_action':
+          _$SetupFeeFailureActionEnumMap[instance.setupFeeFailureAction],
+      'payment_failure_threshold': instance.paymentFailureThreshold,
+    };
 
 const _$SetupFeeFailureActionEnumMap = {
   SetupFeeFailureAction.continue_: 'CONTINUE',

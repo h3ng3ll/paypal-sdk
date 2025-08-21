@@ -13,6 +13,7 @@ class SubscriptionsApi {
 
   SubscriptionsApi(PayPalHttpClient payPalHttpClient)
       : _payPalHttpClient = payPalHttpClient;
+
   // Plans
   /// Lists billing plans.
   ///
@@ -48,7 +49,14 @@ class SubscriptionsApi {
     );
 
     var response = await _payPalHttpClient.get(url);
-    return PlanCollection.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return PlanCollection.fromJson(
+      resBody,
+    );
   }
 
   /// Creates a plan that defines pricing and billing cycle details for subscriptions.
@@ -69,7 +77,14 @@ class SubscriptionsApi {
 
     var response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
-    return Plan.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Plan.fromJson(
+      resBody,
+    );
   }
 
   /// Updates a plan with the CREATED or ACTIVE status. For an INACTIVE plan, you can make only status updates.
@@ -116,7 +131,14 @@ class SubscriptionsApi {
     var url = _payPalHttpClient.getUrl('/v1/billing/plans/$planId');
 
     var response = await _payPalHttpClient.get(url);
-    return Plan.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Plan.fromJson(
+      resBody,
+    );
   }
 
   /// Activates a plan.
@@ -183,7 +205,14 @@ class SubscriptionsApi {
 
     var response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
-    return Subscription.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Subscription.fromJson(
+      resBody,
+    );
   }
 
   /// Updates a subscription which could be in ACTIVE or SUSPENDED status. You
@@ -273,7 +302,14 @@ class SubscriptionsApi {
         queryParameters: queryParameters);
 
     var response = await _payPalHttpClient.get(url);
-    return Subscription.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Subscription.fromJson(
+      resBody,
+    );
   }
 
   /// Activates the subscription.
@@ -328,7 +364,13 @@ class SubscriptionsApi {
     var response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
 
-    return Transaction.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Transaction.fromJson(
+      resBody,
+    );
   }
 
   /// Updates the quantity of the product or service in a subscription. You can
@@ -350,7 +392,13 @@ class SubscriptionsApi {
 
     var response = await _payPalHttpClient.post(url, body: body);
 
-    return SubscriptionReviseResponse.fromJson(jsonDecode(response.body));
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return SubscriptionReviseResponse.fromJson(
+      resBody,
+    );
   }
 
   /// Suspends the subscription.
@@ -384,6 +432,13 @@ class SubscriptionsApi {
         });
 
     var response = await _payPalHttpClient.get(url);
-    return TransactionsList.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return TransactionsList.fromJson(
+      resBody,
+    );
   }
 }

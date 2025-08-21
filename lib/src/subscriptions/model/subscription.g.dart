@@ -36,34 +36,25 @@ Subscription _$SubscriptionFromJson(Map<String, dynamic> json) => Subscription(
           .toList(),
     );
 
-Map<String, dynamic> _$SubscriptionToJson(Subscription instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('plan_id', instance.planId);
-  writeNotNull('status', _$SubscriptionStatusEnumMap[instance.status]);
-  writeNotNull('status_change_note', instance.statusChangeNote);
-  writeNotNull('status_update_time', instance.statusUpdateTime);
-  writeNotNull('start_time', instance.startTime);
-  writeNotNull('quantity', instance.quantity);
-  writeNotNull('shipping_amount', instance.shippingAmount);
-  writeNotNull('subscriber', instance.subscriber);
-  writeNotNull('billing_info', instance.billingInfo);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('plan_overridden', instance.planOverridden);
-  writeNotNull('plan', instance.plan);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$SubscriptionToJson(Subscription instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'plan_id': instance.planId,
+      'status': _$SubscriptionStatusEnumMap[instance.status],
+      'status_change_note': instance.statusChangeNote,
+      'status_update_time': instance.statusUpdateTime,
+      'start_time': instance.startTime,
+      'quantity': instance.quantity,
+      'shipping_amount': instance.shippingAmount,
+      'subscriber': instance.subscriber,
+      'billing_info': instance.billingInfo,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'custom_id': instance.customId,
+      'plan_overridden': instance.planOverridden,
+      'plan': instance.plan,
+      'links': instance.links,
+    };
 
 const _$SubscriptionStatusEnumMap = {
   SubscriptionStatus.approvalPending: 'APPROVAL_PENDING',
@@ -88,7 +79,7 @@ SubscriptionBillingInfo _$SubscriptionBillingInfoFromJson(
               json['last_payment'] as Map<String, dynamic>),
       nextBillingTime: json['next_billing_time'] as String?,
       finalPaymentTime: json['final_payment_time'] as String?,
-      failedPaymentsCount: json['failed_payments_count'] as int,
+      failedPaymentsCount: (json['failed_payments_count'] as num).toInt(),
       lastFailedPayment: json['last_failed_payment'] == null
           ? null
           : FailedPaymentDetails.fromJson(
@@ -96,25 +87,16 @@ SubscriptionBillingInfo _$SubscriptionBillingInfoFromJson(
     );
 
 Map<String, dynamic> _$SubscriptionBillingInfoToJson(
-    SubscriptionBillingInfo instance) {
-  final val = <String, dynamic>{
-    'outstanding_balance': instance.outstandingBalance,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('cycle_executions', instance.cycleExecutions);
-  writeNotNull('last_payment', instance.lastPayment);
-  writeNotNull('next_billing_time', instance.nextBillingTime);
-  writeNotNull('final_payment_time', instance.finalPaymentTime);
-  val['failed_payments_count'] = instance.failedPaymentsCount;
-  writeNotNull('last_failed_payment', instance.lastFailedPayment);
-  return val;
-}
+        SubscriptionBillingInfo instance) =>
+    <String, dynamic>{
+      'outstanding_balance': instance.outstandingBalance,
+      'cycle_executions': instance.cycleExecutions,
+      'last_payment': instance.lastPayment,
+      'next_billing_time': instance.nextBillingTime,
+      'final_payment_time': instance.finalPaymentTime,
+      'failed_payments_count': instance.failedPaymentsCount,
+      'last_failed_payment': instance.lastFailedPayment,
+    };
 
 SubscriptionRequest _$SubscriptionRequestFromJson(Map<String, dynamic> json) =>
     SubscriptionRequest(
@@ -140,26 +122,18 @@ SubscriptionRequest _$SubscriptionRequestFromJson(Map<String, dynamic> json) =>
           : Plan.fromJson(json['plan'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$SubscriptionRequestToJson(SubscriptionRequest instance) {
-  final val = <String, dynamic>{
-    'plan_id': instance.planId,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('quantity', instance.quantity);
-  writeNotNull('shipping_amount', instance.shippingAmount);
-  writeNotNull('subscriber', instance.subscriber);
-  writeNotNull('billing_info', instance.billingInfo);
-  writeNotNull('application_context', instance.applicationContext);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('plan', instance.plan);
-  return val;
-}
+Map<String, dynamic> _$SubscriptionRequestToJson(
+        SubscriptionRequest instance) =>
+    <String, dynamic>{
+      'plan_id': instance.planId,
+      'quantity': instance.quantity,
+      'shipping_amount': instance.shippingAmount,
+      'subscriber': instance.subscriber,
+      'billing_info': instance.billingInfo,
+      'application_context': instance.applicationContext,
+      'custom_id': instance.customId,
+      'plan': instance.plan,
+    };
 
 SubscriptionCaptureRequest _$SubscriptionCaptureRequestFromJson(
         Map<String, dynamic> json) =>
@@ -206,25 +180,16 @@ SubscriptionReviseRequest _$SubscriptionReviseRequestFromJson(
     );
 
 Map<String, dynamic> _$SubscriptionReviseRequestToJson(
-    SubscriptionReviseRequest instance) {
-  final val = <String, dynamic>{
-    'plan_id': instance.planId,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('quantity', instance.quantity);
-  writeNotNull('effective_time', instance.effectiveTime);
-  writeNotNull('shipping_amount', instance.shippingAmount);
-  writeNotNull('shipping_address', instance.shippingAddress);
-  writeNotNull('application_context', instance.applicationContext);
-  writeNotNull('plan', instance.plan);
-  return val;
-}
+        SubscriptionReviseRequest instance) =>
+    <String, dynamic>{
+      'plan_id': instance.planId,
+      'quantity': instance.quantity,
+      'effective_time': instance.effectiveTime,
+      'shipping_amount': instance.shippingAmount,
+      'shipping_address': instance.shippingAddress,
+      'application_context': instance.applicationContext,
+      'plan': instance.plan,
+    };
 
 SubscriptionReviseResponse _$SubscriptionReviseResponseFromJson(
         Map<String, dynamic> json) =>
@@ -252,26 +217,18 @@ SubscriptionReviseResponse _$SubscriptionReviseResponseFromJson(
     );
 
 Map<String, dynamic> _$SubscriptionReviseResponseToJson(
-    SubscriptionReviseResponse instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('plan_id', instance.planId);
-  writeNotNull('quantity', instance.quantity);
-  writeNotNull('effective_time', instance.effectiveTime);
-  writeNotNull('shipping_amount', instance.shippingAmount);
-  writeNotNull('subscriber', instance.subscriber);
-  writeNotNull('shipping_address', instance.shippingAddress);
-  writeNotNull('plan_overridden', instance.planOverridden);
-  writeNotNull('plan', instance.plan);
-  writeNotNull('links', instance.links);
-  return val;
-}
+        SubscriptionReviseResponse instance) =>
+    <String, dynamic>{
+      'plan_id': instance.planId,
+      'quantity': instance.quantity,
+      'effective_time': instance.effectiveTime,
+      'shipping_amount': instance.shippingAmount,
+      'subscriber': instance.subscriber,
+      'shipping_address': instance.shippingAddress,
+      'plan_overridden': instance.planOverridden,
+      'plan': instance.plan,
+      'links': instance.links,
+    };
 
 Subscriber _$SubscriberFromJson(Map<String, dynamic> json) => Subscriber(
       name: json['name'] == null
@@ -292,23 +249,15 @@ Subscriber _$SubscriberFromJson(Map<String, dynamic> json) => Subscriber(
               json['payment_source'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$SubscriberToJson(Subscriber instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('name', instance.name);
-  writeNotNull('email_address', instance.emailAddress);
-  val['payer_id'] = instance.payerId;
-  writeNotNull('phone', instance.phone);
-  writeNotNull('shipping_address', instance.shippingAddress);
-  writeNotNull('payment_source', instance.paymentSource);
-  return val;
-}
+Map<String, dynamic> _$SubscriberToJson(Subscriber instance) =>
+    <String, dynamic>{
+      'name': instance.name,
+      'email_address': instance.emailAddress,
+      'payer_id': instance.payerId,
+      'phone': instance.phone,
+      'shipping_address': instance.shippingAddress,
+      'payment_source': instance.paymentSource,
+    };
 
 ApplicationContext _$ApplicationContextFromJson(Map<String, dynamic> json) =>
     ApplicationContext(
@@ -325,25 +274,17 @@ ApplicationContext _$ApplicationContextFromJson(Map<String, dynamic> json) =>
       cancelUrl: json['cancel_url'] as String,
     );
 
-Map<String, dynamic> _$ApplicationContextToJson(ApplicationContext instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('brand_name', instance.brandName);
-  writeNotNull('locale', instance.locale);
-  writeNotNull('shipping_preference',
-      _$ShippingPreferenceEnumMap[instance.shippingPreference]);
-  writeNotNull('user_action', _$UserActionEnumMap[instance.userAction]);
-  writeNotNull('payment_method', instance.paymentMethod);
-  val['return_url'] = instance.returnUrl;
-  val['cancel_url'] = instance.cancelUrl;
-  return val;
-}
+Map<String, dynamic> _$ApplicationContextToJson(ApplicationContext instance) =>
+    <String, dynamic>{
+      'brand_name': instance.brandName,
+      'locale': instance.locale,
+      'shipping_preference':
+          _$ShippingPreferenceEnumMap[instance.shippingPreference],
+      'user_action': _$UserActionEnumMap[instance.userAction],
+      'payment_method': instance.paymentMethod,
+      'return_url': instance.returnUrl,
+      'cancel_url': instance.cancelUrl,
+    };
 
 const _$ShippingPreferenceEnumMap = {
   ShippingPreference.getFromFile: 'GET_FROM_FILE',

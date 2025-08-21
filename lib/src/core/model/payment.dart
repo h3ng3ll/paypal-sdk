@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import 'money.dart';
+import 'exchange_rate/exchange_rate.dart';
+import 'money/money.dart';
 import 'platform_fee.dart';
 
 part 'payment.g.dart';

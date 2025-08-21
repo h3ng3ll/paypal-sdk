@@ -14,74 +14,146 @@ void main() {
 
   String orderDescription = 'Test description';
 
-  setUp(() {
-    var mockHttpClient = MockHttpClient(MockHttpClientHandler());
+  setUp(
+    () {
+      final MockHttpClient mockHttpClient = MockHttpClient(
+        MockHttpClientHandler(),
+      );
 
-    mockHttpClient.addHandler('/v2/checkout/orders', 'POST', (request) async {
-      var json = await getJson('orders/create_order.json');
-      return Response(json, HttpStatus.created);
-    });
-
-    mockHttpClient.addHandler('/v2/checkout/orders/74D431066L401592Y', 'PATCH',
+      mockHttpClient.addHandler(
+        '/v2/checkout/orders',
+        'POST',
         (request) async {
-      var patches = jsonDecode(request.body);
-      var patch = Patch.fromJson(patches.first);
-      orderDescription = patch.value;
-      return Response('', HttpStatus.noContent);
-    });
+          var json = await getJson('orders/create_order.json');
+          return Response(json, HttpStatus.created);
+        },
+      );
 
-    mockHttpClient.addHandler('/v2/checkout/orders/74D431066L401592Y', 'GET',
+      mockHttpClient.addHandler(
+        '/v2/checkout/orders/74D431066L401592Y',
+        'PATCH',
         (request) async {
-      var json = await getJson('orders/show_order_details.json');
+          final patches = (jsonDecode(
+            request.body,
+          ) as List<dynamic>);
 
-      json = json.replaceAll('Test description', orderDescription);
+          Patch patch = Patch.fromJson(
+            patches.first as Map<String, dynamic>,
+          );
+          orderDescription = patch.value as String;
+          return Response('', HttpStatus.noContent);
+        },
+      );
 
-      return Response(
-          jsonEncode(Order.fromJson(jsonDecode(json))), HttpStatus.ok);
-    });
+      mockHttpClient.addHandler(
+        '/v2/checkout/orders/74D431066L401592Y',
+        'GET',
+        (request) async {
+          var json = await getJson(
+            'orders/show_order_details.json',
+          );
 
-    var paypalEnvironment = PayPalEnvironment.sandbox(
-        clientId: 'clientId', clientSecret: 'clientSecret');
-    ordersApi =
-        OrdersApi(PayPalHttpClient(paypalEnvironment, client: mockHttpClient));
-  });
+          json = json.replaceAll(
+            'Test description',
+            orderDescription,
+          );
 
-  test('Test create order', () async {
-    var order = await ordersApi.createOrder(
-        OrderRequest(intent: OrderRequestIntent.capture, purchaseUnits: [
-      PurchaseUnitRequest(
-          amount: AmountWithBreakdown(currencyCode: 'GBP', value: '10.00'))
-    ]));
+          final resBody = jsonDecode(
+            json,
+          ) as Map<String, dynamic>;
 
-    expect(order.id != null, true);
-  });
+          return Response(
+            jsonEncode(
+              Order.fromJson(
+                resBody,
+              ),
+            ),
+            HttpStatus.ok,
+          );
+        },
+      );
 
-  test('Test update order', () async {
-    var order = await ordersApi.showOrderDetails('74D431066L401592Y');
-    expect(order.purchaseUnits!.first.description, 'Test description');
+      var paypalEnvironment = PayPalEnvironment.sandbox(
+        clientId: 'clientId',
+        clientSecret: 'clientSecret',
+      );
+      ordersApi = OrdersApi(
+        PayPalHttpClient(
+          paypalEnvironment,
+          client: mockHttpClient,
+        ),
+      );
+    },
+  );
 
-    await ordersApi.updateOrder('74D431066L401592Y', [
-      Patch(
-          op: PatchOperation.add,
-          path: '/purchase_units/@reference_id==\'default\'/description',
-          value: 'Test description updated')
-    ]);
+  test(
+    'Test create order',
+    () async {
+      var order = await ordersApi.createOrder(
+        OrderRequest(
+          intent: OrderRequestIntent.capture,
+          purchaseUnits: [
+            PurchaseUnitRequest(
+              amount: AmountWithBreakdown(
+                currencyCode: 'GBP',
+                value: '10.00',
+              ),
+            ),
+          ],
+        ),
+      );
 
-    order = await ordersApi.showOrderDetails('74D431066L401592Y');
-    expect(order.purchaseUnits!.first.description, 'Test description updated');
+      expect(order.id != null, true);
+    },
+  );
 
-    await ordersApi.updateOrder('74D431066L401592Y', [
-      Patch(
-          op: PatchOperation.replace,
-          path: '/purchase_units/@reference_id==\'default\'/description',
-          value: 'Test description')
-    ]);
-  });
+  test(
+    'Test update order',
+    () async {
+      Order order = await ordersApi.showOrderDetails(
+        '74D431066L401592Y',
+      );
+      expect(
+        order.purchaseUnits!.first.description,
+        'Test description',
+      );
 
-  test('Test show order details', () async {
-    var order = await ordersApi.showOrderDetails('74D431066L401592Y');
+      await ordersApi.updateOrder(
+        '74D431066L401592Y',
+        [
+          Patch(
+            op: PatchOperation.add,
+            path: '/purchase_units/@reference_id==\'default\'/description',
+            value: 'Test description updated',
+          ),
+        ],
+      );
 
-    expect(order.id, '74D431066L401592Y');
-    expect(order.purchaseUnits!.first.description, 'Test description');
-  });
+      order = await ordersApi.showOrderDetails('74D431066L401592Y');
+      expect(
+        order.purchaseUnits!.first.description,
+        'Test description updated',
+      );
+
+      await ordersApi.updateOrder(
+        '74D431066L401592Y',
+        [
+          Patch(
+              op: PatchOperation.replace,
+              path: '/purchase_units/@reference_id==\'default\'/description',
+              value: 'Test description')
+        ],
+      );
+    },
+  );
+
+  test(
+    'Test show order details',
+    () async {
+      var order = await ordersApi.showOrderDetails('74D431066L401592Y');
+
+      expect(order.id, '74D431066L401592Y');
+      expect(order.purchaseUnits!.first.description, 'Test description');
+    },
+  );
 }

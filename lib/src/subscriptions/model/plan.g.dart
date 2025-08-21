@@ -30,30 +30,20 @@ Plan _$PlanFromJson(Map<String, dynamic> json) => Plan(
           .toList(),
     );
 
-Map<String, dynamic> _$PlanToJson(Plan instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('product_id', instance.productId);
-  val['status'] = _$PlanStatusEnumMap[instance.status]!;
-  val['name'] = instance.name;
-  writeNotNull('description', instance.description);
-  writeNotNull('billing_cycles', instance.billingCycles);
-  writeNotNull('payment_preferences', instance.paymentPreferences);
-  writeNotNull('taxes', instance.taxes);
-  writeNotNull('quantity_supported', instance.quantitySupported);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$PlanToJson(Plan instance) => <String, dynamic>{
+      'id': instance.id,
+      'product_id': instance.productId,
+      'status': _$PlanStatusEnumMap[instance.status]!,
+      'name': instance.name,
+      'description': instance.description,
+      'billing_cycles': instance.billingCycles,
+      'payment_preferences': instance.paymentPreferences,
+      'taxes': instance.taxes,
+      'quantity_supported': instance.quantitySupported,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'links': instance.links,
+    };
 
 const _$PlanStatusEnumMap = {
   PlanStatus.created: 'CREATED',
@@ -77,71 +67,44 @@ PlanRequest _$PlanRequestFromJson(Map<String, dynamic> json) => PlanRequest(
       quantitySupported: json['quantity_supported'] as bool?,
     );
 
-Map<String, dynamic> _$PlanRequestToJson(PlanRequest instance) {
-  final val = <String, dynamic>{
-    'product_id': instance.productId,
-    'name': instance.name,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$PlanStatusEnumMap[instance.status]);
-  writeNotNull('description', instance.description);
-  val['billing_cycles'] = instance.billingCycles;
-  val['payment_preferences'] = instance.paymentPreferences;
-  writeNotNull('taxes', instance.taxes);
-  writeNotNull('quantity_supported', instance.quantitySupported);
-  return val;
-}
+Map<String, dynamic> _$PlanRequestToJson(PlanRequest instance) =>
+    <String, dynamic>{
+      'product_id': instance.productId,
+      'name': instance.name,
+      'status': _$PlanStatusEnumMap[instance.status],
+      'description': instance.description,
+      'billing_cycles': instance.billingCycles,
+      'payment_preferences': instance.paymentPreferences,
+      'taxes': instance.taxes,
+      'quantity_supported': instance.quantitySupported,
+    };
 
 PlanCollection _$PlanCollectionFromJson(Map<String, dynamic> json) =>
     PlanCollection(
       plans: (json['plans'] as List<dynamic>)
           .map((e) => Plan.fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalItems: json['total_items'] as int?,
-      totalPages: json['total_pages'] as int?,
+      totalItems: (json['total_items'] as num?)?.toInt(),
+      totalPages: (json['total_pages'] as num?)?.toInt(),
       links: (json['links'] as List<dynamic>?)
           ?.map((e) => LinkDescription.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
-Map<String, dynamic> _$PlanCollectionToJson(PlanCollection instance) {
-  final val = <String, dynamic>{
-    'plans': instance.plans,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('total_items', instance.totalItems);
-  writeNotNull('total_pages', instance.totalPages);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$PlanCollectionToJson(PlanCollection instance) =>
+    <String, dynamic>{
+      'plans': instance.plans,
+      'total_items': instance.totalItems,
+      'total_pages': instance.totalPages,
+      'links': instance.links,
+    };
 
 Taxes _$TaxesFromJson(Map<String, dynamic> json) => Taxes(
       percentage: json['percentage'] as String?,
       inclusive: json['inclusive'] as bool?,
     );
 
-Map<String, dynamic> _$TaxesToJson(Taxes instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('percentage', instance.percentage);
-  writeNotNull('inclusive', instance.inclusive);
-  return val;
-}
+Map<String, dynamic> _$TaxesToJson(Taxes instance) => <String, dynamic>{
+      'percentage': instance.percentage,
+      'inclusive': instance.inclusive,
+    };

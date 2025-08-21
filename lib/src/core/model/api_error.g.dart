@@ -19,20 +19,11 @@ ApiError _$ApiErrorFromJson(Map<String, dynamic> json) => ApiError(
           .toList(),
     );
 
-Map<String, dynamic> _$ApiErrorToJson(ApiError instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('name', instance.name);
-  writeNotNull('message', instance.message);
-  writeNotNull('debug_id', instance.debugId);
-  writeNotNull('information_link', instance.informationLink);
-  writeNotNull('details', instance.details);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$ApiErrorToJson(ApiError instance) => <String, dynamic>{
+      'name': instance.name,
+      'message': instance.message,
+      'debug_id': instance.debugId,
+      'information_link': instance.informationLink,
+      'details': instance.details,
+      'links': instance.links,
+    };

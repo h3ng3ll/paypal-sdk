@@ -74,7 +74,7 @@ class MockHttpClientHandler {
     var handler = handlers[request.url.path]![request.method];
 
     if (handler != null) {
-      return await handler(request);
+      return (await handler(request)) as Response;
     }
 
     throw Exception(

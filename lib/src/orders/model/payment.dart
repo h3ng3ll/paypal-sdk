@@ -1,6 +1,8 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:paypal_sdk/core.dart';
+import 'package:paypal_sdk/src/orders/model/paypal_source/paypal_source.dart';
 
+import '../../core/model/exchange_rate/exchange_rate.dart';
 part 'payment.g.dart';
 
 /// The merchant-preferred payment methods.
@@ -317,9 +319,13 @@ class NetworkTransactionReference {
 @JsonSerializable()
 class PaymentSource {
   /// The payment card used to fund the payment. Card can be a credit or debit card.
-  final Card card;
+  final Card? card;
+  final PaypalSource? paypal;
 
-  const PaymentSource(this.card);
+  const PaymentSource({
+    this.card,
+    this.paypal,
+  });
 
   Map<String, dynamic> toJson() => _$PaymentSourceToJson(this);
 
@@ -510,19 +516,19 @@ class Capture {
 
   const Capture(
       {this.status,
-      this.statusDetails,
-      this.id,
-      this.amount,
-      this.invoiceId,
-      this.customId,
-      this.sellerProtection,
-      this.finalCapture,
-      this.sellerReceivableBreakdown,
-      this.disbursementMode,
-      this.processorResponse,
-      this.createTime,
-      this.updateTime,
-      this.links});
+        this.statusDetails,
+        this.id,
+        this.amount,
+        this.invoiceId,
+        this.customId,
+        this.sellerProtection,
+        this.finalCapture,
+        this.sellerReceivableBreakdown,
+        this.disbursementMode,
+        this.processorResponse,
+        this.createTime,
+        this.updateTime,
+        this.links});
 
   Map<String, dynamic> toJson() => _$CaptureToJson(this);
 
@@ -705,12 +711,12 @@ class SellerReceivableBreakdown {
 
   const SellerReceivableBreakdown(
       {required this.grossAmount,
-      this.paypalFee,
-      this.paypalFeeInReceivableCurrency,
-      this.netAmount,
-      this.receivableAmount,
-      this.exchangeRate,
-      this.platformFees});
+        this.paypalFee,
+        this.paypalFeeInReceivableCurrency,
+        this.netAmount,
+        this.receivableAmount,
+        this.exchangeRate,
+        this.platformFees});
 
   Map<String, dynamic> toJson() => _$SellerReceivableBreakdownToJson(this);
 

@@ -21,28 +21,18 @@ Product _$ProductFromJson(Map<String, dynamic> json) => Product(
           .toList(),
     );
 
-Map<String, dynamic> _$ProductToJson(Product instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-    'name': instance.name,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('description', instance.description);
-  writeNotNull('type', _$ProductTypeEnumMap[instance.type]);
-  writeNotNull('category', instance.category);
-  writeNotNull('image_url', instance.imageUrl);
-  writeNotNull('home_url', instance.homeUrl);
-  val['create_time'] = instance.createTime;
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$ProductToJson(Product instance) => <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'type': _$ProductTypeEnumMap[instance.type],
+      'category': instance.category,
+      'image_url': instance.imageUrl,
+      'home_url': instance.homeUrl,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'links': instance.links,
+    };
 
 const _$ProductTypeEnumMap = {
   ProductType.physical: 'PHYSICAL',
@@ -56,29 +46,20 @@ ProductCollection _$ProductCollectionFromJson(Map<String, dynamic> json) =>
           .map((e) =>
               ProductCollectionElement.fromJson(e as Map<String, dynamic>))
           .toList(),
-      totalItems: json['total_items'] as int?,
-      totalPages: json['total_pages'] as int?,
+      totalItems: (json['total_items'] as num?)?.toInt(),
+      totalPages: (json['total_pages'] as num?)?.toInt(),
       links: (json['links'] as List<dynamic>?)
           ?.map((e) => LinkDescription.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
-Map<String, dynamic> _$ProductCollectionToJson(ProductCollection instance) {
-  final val = <String, dynamic>{
-    'products': instance.products,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('total_items', instance.totalItems);
-  writeNotNull('total_pages', instance.totalPages);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$ProductCollectionToJson(ProductCollection instance) =>
+    <String, dynamic>{
+      'products': instance.products,
+      'total_items': instance.totalItems,
+      'total_pages': instance.totalPages,
+      'links': instance.links,
+    };
 
 ProductCollectionElement _$ProductCollectionElementFromJson(
         Map<String, dynamic> json) =>
@@ -93,23 +74,14 @@ ProductCollectionElement _$ProductCollectionElementFromJson(
     );
 
 Map<String, dynamic> _$ProductCollectionElementToJson(
-    ProductCollectionElement instance) {
-  final val = <String, dynamic>{
-    'id': instance.id,
-    'name': instance.name,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('description', instance.description);
-  val['create_time'] = instance.createTime;
-  val['links'] = instance.links;
-  return val;
-}
+        ProductCollectionElement instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'create_time': instance.createTime,
+      'links': instance.links,
+    };
 
 ProductRequest _$ProductRequestFromJson(Map<String, dynamic> json) =>
     ProductRequest(
@@ -122,21 +94,13 @@ ProductRequest _$ProductRequestFromJson(Map<String, dynamic> json) =>
       homeUrl: json['home_url'] as String?,
     );
 
-Map<String, dynamic> _$ProductRequestToJson(ProductRequest instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('id', instance.id);
-  val['name'] = instance.name;
-  writeNotNull('description', instance.description);
-  val['type'] = _$ProductTypeEnumMap[instance.type]!;
-  writeNotNull('category', instance.category);
-  writeNotNull('image_url', instance.imageUrl);
-  writeNotNull('home_url', instance.homeUrl);
-  return val;
-}
+Map<String, dynamic> _$ProductRequestToJson(ProductRequest instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'description': instance.description,
+      'type': _$ProductTypeEnumMap[instance.type]!,
+      'category': instance.category,
+      'image_url': instance.imageUrl,
+      'home_url': instance.homeUrl,
+    };

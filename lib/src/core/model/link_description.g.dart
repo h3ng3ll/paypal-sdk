@@ -11,22 +11,13 @@ LinkDescription _$LinkDescriptionFromJson(Map<String, dynamic> json) =>
       href: json['href'] as String,
       rel: json['rel'] as String,
       method: json['method'] as String,
-      encType: json['encType'] as String?,
+      encType: json['enc_type'] as String?,
     );
 
-Map<String, dynamic> _$LinkDescriptionToJson(LinkDescription instance) {
-  final val = <String, dynamic>{
-    'href': instance.href,
-    'rel': instance.rel,
-    'method': instance.method,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('encType', instance.encType);
-  return val;
-}
+Map<String, dynamic> _$LinkDescriptionToJson(LinkDescription instance) =>
+    <String, dynamic>{
+      'href': instance.href,
+      'rel': instance.rel,
+      'method': instance.method,
+      'enc_type': instance.encType,
+    };

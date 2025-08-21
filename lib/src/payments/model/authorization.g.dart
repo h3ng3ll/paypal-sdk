@@ -31,28 +31,20 @@ Authorization _$AuthorizationFromJson(Map<String, dynamic> json) =>
       json['update_time'] as String?,
     );
 
-Map<String, dynamic> _$AuthorizationToJson(Authorization instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('status', _$AuthorizationStatusEnumMap[instance.status]);
-  writeNotNull('status_details', instance.statusDetails);
-  writeNotNull('id', instance.id);
-  writeNotNull('amount', instance.amount);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('seller_protection', instance.sellerProtection);
-  writeNotNull('expiration_time', instance.expirationTime);
-  writeNotNull('links', instance.links);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  return val;
-}
+Map<String, dynamic> _$AuthorizationToJson(Authorization instance) =>
+    <String, dynamic>{
+      'status': _$AuthorizationStatusEnumMap[instance.status],
+      'status_details': instance.statusDetails,
+      'id': instance.id,
+      'amount': instance.amount,
+      'invoice_id': instance.invoiceId,
+      'custom_id': instance.customId,
+      'seller_protection': instance.sellerProtection,
+      'expiration_time': instance.expirationTime,
+      'links': instance.links,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+    };
 
 const _$AuthorizationStatusEnumMap = {
   AuthorizationStatus.created: 'CREATED',

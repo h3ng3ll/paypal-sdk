@@ -6,34 +6,6 @@ part of 'address.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AddressDetails _$AddressDetailsFromJson(Map<String, dynamic> json) =>
-    AddressDetails(
-      json['street_number'] as String?,
-      json['street_name'] as String?,
-      json['street_type'] as String?,
-      json['delivery_service'] as String?,
-      json['building_name'] as String?,
-      json['sub_building'] as String?,
-    );
-
-Map<String, dynamic> _$AddressDetailsToJson(AddressDetails instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('street_number', instance.streetNumber);
-  writeNotNull('street_name', instance.streetName);
-  writeNotNull('street_type', instance.streetType);
-  writeNotNull('delivery_service', instance.deliveryService);
-  writeNotNull('building_name', instance.buildingName);
-  writeNotNull('sub_building', instance.subBuilding);
-  return val;
-}
-
 AddressPortable _$AddressPortableFromJson(Map<String, dynamic> json) =>
     AddressPortable(
       json['address_line1'] as String?,
@@ -51,24 +23,16 @@ AddressPortable _$AddressPortableFromJson(Map<String, dynamic> json) =>
               json['address_details'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$AddressPortableToJson(AddressPortable instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('address_line1', instance.addressLine1);
-  writeNotNull('address_line2', instance.addressLine2);
-  writeNotNull('address_line3', instance.addressLine3);
-  writeNotNull('admin_area4', instance.adminArea4);
-  writeNotNull('admin_area3', instance.adminArea3);
-  writeNotNull('admin_area2', instance.adminArea2);
-  writeNotNull('admin_area1', instance.adminArea1);
-  writeNotNull('postal_code', instance.postalCode);
-  writeNotNull('country_code', instance.countryCode);
-  writeNotNull('address_details', instance.addressDetails);
-  return val;
-}
+Map<String, dynamic> _$AddressPortableToJson(AddressPortable instance) =>
+    <String, dynamic>{
+      'address_line1': instance.addressLine1,
+      'address_line2': instance.addressLine2,
+      'address_line3': instance.addressLine3,
+      'admin_area4': instance.adminArea4,
+      'admin_area3': instance.adminArea3,
+      'admin_area2': instance.adminArea2,
+      'admin_area1': instance.adminArea1,
+      'postal_code': instance.postalCode,
+      'country_code': instance.countryCode,
+      'address_details': instance.addressDetails,
+    };

@@ -19,12 +19,19 @@ class PaymentsApi {
   /// Parameter authorizationId: The ID of the authorized payment for which to show details.
   Future<Authorization> showDetailsForAuthorizedPayment(
       String authorizationId) async {
-    var url = _payPalHttpClient.getUrl(
+    final url = _payPalHttpClient.getUrl(
       '/v2/payments/authorizations/$authorizationId',
     );
 
-    var response = await _payPalHttpClient.get(url);
-    return Authorization.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.get(url);
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Authorization.fromJson(
+      resBody,
+    );
   }
 
   /// Captures an authorized payment, by ID.
@@ -59,10 +66,17 @@ class PaymentsApi {
       headers['PayPal-Request-Id'] = payPalRequestId;
     }
 
-    var body = jsonEncode(request.toJson());
-    var response =
+    final body = jsonEncode(request.toJson());
+    final response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
-    return Capture.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Capture.fromJson(
+      resBody,
+    );
   }
 
   /// Reauthorizes an authorized PayPal account payment, by ID. To ensure that funds
@@ -114,9 +128,16 @@ class PaymentsApi {
     }
 
     var body = jsonEncode(amount.toJson());
-    var response =
+    final response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
-    return Authorization.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Authorization.fromJson(
+      resBody,
+    );
   }
 
   /// Voids, or cancels, an authorized payment, by ID. You cannot void an authorized payment that has been fully captured.
@@ -150,10 +171,17 @@ class PaymentsApi {
   ///
   /// Parameter captureId: The PayPal-generated ID for the captured payment for which to show details.
   Future<Capture> showCapturedPaymentDetails(String captureId) async {
-    var url = _payPalHttpClient.getUrl('/v2/payments/captures/$captureId');
+    final url = _payPalHttpClient.getUrl('/v2/payments/captures/$captureId');
 
-    var response = await _payPalHttpClient.get(url);
-    return Capture.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.get(url);
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Capture.fromJson(
+      resBody,
+    );
   }
 
   /// Refunds a captured payment, by ID. For a full refund, include an empty payload
@@ -190,9 +218,16 @@ class PaymentsApi {
     }
 
     var body = jsonEncode(request.toJson());
-    var response =
+    final response =
         await _payPalHttpClient.post(url, headers: headers, body: body);
-    return Refund.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Refund.fromJson(
+      resBody,
+    );
   }
 
   // Refunds
@@ -201,9 +236,19 @@ class PaymentsApi {
   /// Parameter refundId: The PayPal-generated ID for the refund for which to
   /// show details.
   Future<Refund> showRefundDetails(String refundId) async {
-    var url = _payPalHttpClient.getUrl('/v2/payments/refunds/$refundId');
+    final url = _payPalHttpClient.getUrl(
+      '/v2/payments/refunds/$refundId',
+    );
 
-    var response = await _payPalHttpClient.get(url);
-    return Refund.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.get(
+      url,
+    );
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Refund.fromJson(
+      resBody,
+    );
   }
 }

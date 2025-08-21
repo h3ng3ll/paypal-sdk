@@ -33,8 +33,15 @@ class CatalogProductsApi {
       },
     );
 
-    var response = await _payPalHttpClient.get(uri);
-    return ProductCollection.fromJson(jsonDecode(response.body));
+    final response = await _payPalHttpClient.get(uri);
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return ProductCollection.fromJson(
+      resBody,
+    );
   }
 
   /// Creates a product.
@@ -67,9 +74,19 @@ class CatalogProductsApi {
 
     var body = jsonEncode(request.toJson());
 
-    var response =
-        await _payPalHttpClient.post(uri, headers: headers, body: body);
-    return Product.fromJson(jsonDecode(response.body));
+    var response = await _payPalHttpClient.post(
+      uri,
+      headers: headers,
+      body: body,
+    );
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Product.fromJson(
+      resBody,
+    );
   }
 
   /// Updates a product, by ID. You can patch these attributes and objects:
@@ -103,6 +120,13 @@ class CatalogProductsApi {
   Future<Product> showProductDetails(String productId) async {
     var uri = _payPalHttpClient.getUrl('/v1/catalogs/products/$productId');
     var response = await _payPalHttpClient.get(uri);
-    return Product.fromJson(jsonDecode(response.body));
+
+    final resBody = jsonDecode(
+      response.body,
+    ) as Map<String, dynamic>;
+
+    return Product.fromJson(
+      resBody,
+    );
   }
 }

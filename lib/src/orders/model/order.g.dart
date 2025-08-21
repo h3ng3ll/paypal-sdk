@@ -27,26 +27,17 @@ Order _$OrderFromJson(Map<String, dynamic> json) => Order(
           .toList(),
     );
 
-Map<String, dynamic> _$OrderToJson(Order instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('id', instance.id);
-  writeNotNull('payment_source', instance.paymentSource);
-  writeNotNull('intent', instance.intent);
-  writeNotNull('payer', instance.payer);
-  writeNotNull('purchase_units', instance.purchaseUnits);
-  writeNotNull('status', instance.status);
-  writeNotNull('create_time', instance.createTime);
-  writeNotNull('update_time', instance.updateTime);
-  writeNotNull('links', instance.links);
-  return val;
-}
+Map<String, dynamic> _$OrderToJson(Order instance) => <String, dynamic>{
+      'id': instance.id,
+      'payment_source': instance.paymentSource,
+      'intent': instance.intent,
+      'payer': instance.payer,
+      'purchase_units': instance.purchaseUnits,
+      'status': instance.status,
+      'create_time': instance.createTime,
+      'update_time': instance.updateTime,
+      'links': instance.links,
+    };
 
 OrderRequest _$OrderRequestFromJson(Map<String, dynamic> json) => OrderRequest(
       intent: $enumDecode(_$OrderRequestIntentEnumMap, json['intent']),
@@ -62,22 +53,13 @@ OrderRequest _$OrderRequestFromJson(Map<String, dynamic> json) => OrderRequest(
               json['application_context'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$OrderRequestToJson(OrderRequest instance) {
-  final val = <String, dynamic>{
-    'intent': _$OrderRequestIntentEnumMap[instance.intent]!,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('payer', instance.payer);
-  val['purchase_units'] = instance.purchaseUnits;
-  writeNotNull('application_context', instance.applicationContext);
-  return val;
-}
+Map<String, dynamic> _$OrderRequestToJson(OrderRequest instance) =>
+    <String, dynamic>{
+      'intent': _$OrderRequestIntentEnumMap[instance.intent]!,
+      'payer': instance.payer,
+      'purchase_units': instance.purchaseUnits,
+      'application_context': instance.applicationContext,
+    };
 
 const _$OrderRequestIntentEnumMap = {
   OrderRequestIntent.capture: 'CAPTURE',
@@ -105,27 +87,19 @@ ApplicationContext _$ApplicationContextFromJson(Map<String, dynamic> json) =>
               json['stored_payment_source'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$ApplicationContextToJson(ApplicationContext instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('brand_name', instance.brandName);
-  writeNotNull('locale', instance.locale);
-  writeNotNull('landing_page', _$LandingPageEnumMap[instance.landingPage]);
-  writeNotNull('shipping_preference',
-      _$ShippingPreferenceEnumMap[instance.shippingPreference]);
-  writeNotNull('user_action', _$UserActionEnumMap[instance.userAction]);
-  writeNotNull('payment_method', instance.paymentMethod);
-  writeNotNull('return_url', instance.returnUrl);
-  writeNotNull('cancel_url', instance.cancelUrl);
-  writeNotNull('stored_payment_source', instance.storedPaymentSource);
-  return val;
-}
+Map<String, dynamic> _$ApplicationContextToJson(ApplicationContext instance) =>
+    <String, dynamic>{
+      'brand_name': instance.brandName,
+      'locale': instance.locale,
+      'landing_page': _$LandingPageEnumMap[instance.landingPage],
+      'shipping_preference':
+          _$ShippingPreferenceEnumMap[instance.shippingPreference],
+      'user_action': _$UserActionEnumMap[instance.userAction],
+      'payment_method': instance.paymentMethod,
+      'return_url': instance.returnUrl,
+      'cancel_url': instance.cancelUrl,
+      'stored_payment_source': instance.storedPaymentSource,
+    };
 
 const _$LandingPageEnumMap = {
   LandingPage.login: 'LOGIN',

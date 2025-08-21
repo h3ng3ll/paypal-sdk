@@ -3,7 +3,10 @@ import 'package:json_annotation/json_annotation.dart';
 part 'access_token.g.dart';
 
 /// Access token.
-@JsonSerializable(fieldRename: FieldRename.snake)
+@JsonSerializable(
+  fieldRename: FieldRename.snake,
+  includeIfNull: true,
+)
 class AccessToken {
   final String scope;
 

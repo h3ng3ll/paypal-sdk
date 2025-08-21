@@ -22,32 +22,35 @@ PurchaseUnitRequest _$PurchaseUnitRequestFromJson(Map<String, dynamic> json) =>
       customId: json['custom_id'] as String?,
       invoiceId: json['invoice_id'] as String?,
       softDescriptor: json['soft_descriptor'] as String?,
+      shipping: json['shipping'] == null
+          ? null
+          : ShippingDetail.fromJson(json['shipping'] as Map<String, dynamic>),
+      items: (json['items'] as List<dynamic>?)
+          ?.map((e) => Item.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
-Map<String, dynamic> _$PurchaseUnitRequestToJson(PurchaseUnitRequest instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('reference_id', instance.referenceId);
-  val['amount'] = instance.amount;
-  writeNotNull('payee', instance.payee);
-  writeNotNull('payment_instruction', instance.paymentInstruction);
-  writeNotNull('description', instance.description);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('soft_descriptor', instance.softDescriptor);
-  return val;
-}
+Map<String, dynamic> _$PurchaseUnitRequestToJson(
+        PurchaseUnitRequest instance) =>
+    <String, dynamic>{
+      'reference_id': instance.referenceId,
+      'amount': instance.amount,
+      'payee': instance.payee,
+      'shipping': instance.shipping,
+      'payment_instruction': instance.paymentInstruction,
+      'description': instance.description,
+      'custom_id': instance.customId,
+      'invoice_id': instance.invoiceId,
+      'items': instance.items,
+      'soft_descriptor': instance.softDescriptor,
+    };
 
 PurchaseUnit _$PurchaseUnitFromJson(Map<String, dynamic> json) => PurchaseUnit(
       referenceId: json['reference_id'] as String?,
-      amount:
-          AmountWithBreakdown.fromJson(json['amount'] as Map<String, dynamic>),
+      amount: json['amount'] == null
+          ? null
+          : AmountWithBreakdown.fromJson(
+              json['amount'] as Map<String, dynamic>),
       payee: json['payee'] == null
           ? null
           : Payee.fromJson(json['payee'] as Map<String, dynamic>),
@@ -72,26 +75,18 @@ PurchaseUnit _$PurchaseUnitFromJson(Map<String, dynamic> json) => PurchaseUnit(
               json['payments'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$PurchaseUnitToJson(PurchaseUnit instance) {
-  final val = <String, dynamic>{};
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('reference_id', instance.referenceId);
-  val['amount'] = instance.amount;
-  writeNotNull('payee', instance.payee);
-  writeNotNull('payment_instruction', instance.paymentInstruction);
-  writeNotNull('description', instance.description);
-  writeNotNull('custom_id', instance.customId);
-  writeNotNull('invoice_id', instance.invoiceId);
-  writeNotNull('soft_descriptor', instance.softDescriptor);
-  writeNotNull('id', instance.id);
-  writeNotNull('items', instance.items);
-  writeNotNull('shipping', instance.shipping);
-  writeNotNull('payments', instance.payments);
-  return val;
-}
+Map<String, dynamic> _$PurchaseUnitToJson(PurchaseUnit instance) =>
+    <String, dynamic>{
+      'reference_id': instance.referenceId,
+      'amount': instance.amount,
+      'payee': instance.payee,
+      'payment_instruction': instance.paymentInstruction,
+      'description': instance.description,
+      'custom_id': instance.customId,
+      'invoice_id': instance.invoiceId,
+      'soft_descriptor': instance.softDescriptor,
+      'id': instance.id,
+      'items': instance.items,
+      'shipping': instance.shipping,
+      'payments': instance.payments,
+    };
